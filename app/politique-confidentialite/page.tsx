@@ -62,7 +62,7 @@ export default function PolitiqueConfidentialitePage() {
             données personnelles et s&apos;engage à respecter la réglementation applicable,
             notamment le Règlement général sur la protection des données (RGPD).
           </p>
-          <p className="mt-2 text-sm text-ink-soft">Dernière mise à jour : 8 octobre 2026.</p>
+          <p className="mt-2 text-sm text-ink-soft">Dernière mise à jour : 23 décembre 2026.</p>
         </header>
 
         <section className="space-y-3">
@@ -91,7 +91,7 @@ export default function PolitiqueConfidentialitePage() {
             <li>Identité et contact : prénom, nom, adresse e-mail, numéro de téléphone.</li>
             <li>
               Votre demande : type de logement, surface, chauffage actuel, code postal ;
-              pour une copropriété, votre rôle, le chauffage de l&apos;immeuble et le
+              pour le parrainage, les coordonnées du parrain et du filleul, le code postal du logement, le chauffage actuel et la déclaration d&apos;accord à la demande ; pour une copropriété, votre rôle, le chauffage de l&apos;immeuble et le
               nombre de logements ; le message libre du formulaire de contact.
             </li>
             <li>
@@ -115,6 +115,7 @@ export default function PolitiqueConfidentialitePage() {
           <h2 className="text-xl font-semibold text-ink">3. Finalités du traitement</h2>
           <ul className="list-disc space-y-1 pl-5 text-ink-muted">
             <li>Répondre à votre demande de contact ou d&apos;estimation.</li>
+            <li>Enregistrer les demandes de parrainage, identifier le parrain, étudier la demande du filleul et gérer la prime éventuelle. Si le parrain inscrit un proche, il doit le faire à sa demande expresse et avec son accord préalable. Le proche est contacté uniquement au sujet de sa demande.</li>
             <li>
               Vous recontacter au sujet de cette demande et vous adresser un
               récapitulatif par e-mail.
@@ -248,3 +249,4 @@ export default function PolitiqueConfidentialitePage() {
     </section>
   );
 }
+
