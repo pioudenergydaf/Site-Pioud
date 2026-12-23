@@ -91,7 +91,7 @@ export function ReferralForm() {
             <input name="consent" value="accepted" type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-emerald-700"/>
             <span>{PARRAINAGE_CONSENT[role]}</span>
           </label>
-          <p className="text-sm text-ink-muted">* Champs obligatoires. Pour connaître vos droits et l'utilisation de vos données, consultez notre <Link href="/politique-confidentialite" className="font-semibold underline">politique de confidentialité</Link>.</p>
+          <p className="text-sm text-ink-muted">* Champs obligatoires. Pour connaître vos droits et l&apos;utilisation de vos données, consultez notre <Link href="/politique-confidentialite" className="font-semibold underline">politique de confidentialité</Link>.</p>
           {siteKey && <TurnstileWidget key={widgetKey} siteKey={siteKey}/>}
           <button type="submit" className="btn-primary w-full justify-center disabled:cursor-not-allowed disabled:opacity-60" disabled={sending}>{sending ? "Envoi en cours…" : "Enregistrer le parrainage"}</button>
           </fieldset>
