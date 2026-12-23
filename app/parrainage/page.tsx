@@ -31,10 +31,10 @@ export default function ParrainagePage() {
             <div>
               <h1 className="font-display text-4xl leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">Vous nous avez déjà fait confiance.</h1>
               <p className="mt-5 max-w-xl text-lg text-white/90">Faites profiter vos proches de notre accompagnement pour leur projet de pompe à chaleur.</p>
-              <div className="mt-7 border-y border-white/15 py-6">
+              <div className="mt-7 border-y border-white/15 py-6 text-center">
                 <p className="text-lg font-semibold text-emerald-200">Votre prime de parrainage jusqu&apos;à</p>
                 <p className="font-display text-[5rem] leading-none tracking-tight text-emerald-400 sm:text-[6rem]">300 €<sup className="align-super text-2xl">†</sup></p>
-                <p className="mt-3 text-sm leading-relaxed text-white/90">Selon la zone géographique et le dossier. Demande à enregistrer avant le <strong>31 janvier 2027</strong>.</p>
+                <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/90">Selon la zone géographique et le dossier. Demande à enregistrer avant le <strong>31 janvier 2027</strong>.</p>
               </div>
               <div className="relative mt-8 hidden aspect-[16/10] sm:block overflow-hidden rounded-card">
                 <Image src="/images/parrainage/noel-pac.jpg" alt="Une pompe à chaleur coiffée d'un bonnet de Noël devant une maison chaleureuse" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover"/>
