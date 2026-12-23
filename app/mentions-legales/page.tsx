@@ -52,6 +52,11 @@ export default function MentionsLegalesPage() {
             <strong>Hébergeur :</strong> Vercel Inc., 440 N Barranca Ave #4133,
             Covina, CA 91723, USA. Contact juridique publié par Vercel : +1 559 288 7060 (DMCA).
           </p>
+          <section aria-labelledby="mediation" className="space-y-2 border-t border-ink/10 pt-5">
+            <h2 id="mediation" className="text-xl font-semibold text-ink">Médiation de la consommation</h2>
+            <p>En cas de litige de consommation non résolu après une réclamation écrite préalable à Pioud Energy, le consommateur peut saisir gratuitement le médiateur désigné par Pioud Energy :</p>
+            <p><strong>Centre de Médiation de la Consommation des Conciliateurs de Justice (CM2C)</strong><br/>49 rue de Ponthieu, 75008 Paris<br/>Téléphone : <a className="underline" href="tel:+33189470014">01 89 47 00 14</a><br/>Site : <a className="underline" href="https://www.cm2c.net" target="_blank" rel="noreferrer">www.cm2c.net</a><br/>Saisine en ligne ou par courrier : <a className="underline" href="https://www.cm2c.net/comment-nous-saisir.php" target="_blank" rel="noreferrer">modalités de saisine de CM2C</a>.</p>
+          </section>
           <p>
             <strong>Propriété intellectuelle :</strong> l&apos;ensemble des contenus du site
             est protégé par le droit de la propriété intellectuelle.
