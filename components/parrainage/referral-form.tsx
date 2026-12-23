@@ -87,11 +87,12 @@ export function ReferralForm() {
               </label>
             </div>
           </fieldset>
+          {role === "parrain" && <p className="text-sm text-ink-muted">Inscrivez votre proche uniquement à sa demande. Invitez-le à confirmer lui-même sa demande sur cette page avant tout rappel. Vous pouvez aussi lui transmettre les coordonnées de Sarah.</p>}
           <label className="flex items-start gap-3 rounded-xl bg-cream-soft p-3 text-sm text-ink-muted">
             <input name="consent" value="accepted" type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-emerald-700"/>
             <span>{PARRAINAGE_CONSENT[role]}</span>
           </label>
-          <p className="text-sm text-ink-muted">* Champs obligatoires. Pour connaître vos droits et l&apos;utilisation de vos données, consultez notre <Link href="/politique-confidentialite" className="font-semibold underline">politique de confidentialité</Link>.</p>
+          <p className="text-xs leading-relaxed text-ink-muted">* Champs nécessaires pour enregistrer et traiter la demande. Pioud Energy SAS traite ces données pour gérer le parrainage et répondre à la demande du proche. Elles sont destinées à notre équipe habilitée et à nos prestataires techniques. Vous pouvez exercer vos droits ou retirer votre accord à <a href="mailto:contact@pioudenergy.fr" className="font-semibold underline">contact@pioudenergy.fr</a>. Durée de conservation, base légale, droits et réclamation auprès de la CNIL : consultez notre <Link href="/politique-confidentialite" className="font-semibold underline">politique de confidentialité</Link>.</p>
           {siteKey && <TurnstileWidget key={widgetKey} siteKey={siteKey}/>}
           <button type="submit" className="btn-primary w-full justify-center disabled:cursor-not-allowed disabled:opacity-60" disabled={sending}>{sending ? "Envoi en cours…" : "Enregistrer le parrainage"}</button>
           </fieldset>
