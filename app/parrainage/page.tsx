@@ -52,9 +52,9 @@ export default function ParrainagePage() {
         </section>
       </main>
       <footer className="border-t border-ink/10 bg-white py-7">
-        <div className="section-shell flex flex-wrap justify-between gap-4 text-sm text-ink-muted">
-          <div><p className="font-semibold text-forest">PIOUD ENERGY SAS · SIREN 927 628 446</p><p>{siteConfig.address}</p></div>
-          <div className="flex flex-wrap gap-4"><Link className="underline" href="/mentions-legales">Mentions légales</Link><Link className="underline" href="/politique-confidentialite">Politique de confidentialité</Link></div>
+        <div className="section-shell flex flex-col items-center gap-3 text-center text-sm text-ink-muted">
+          <div><p className="font-semibold text-forest">PIOUD ENERGY SAS · SIREN 927 628 446</p><p>{siteConfig.address}</p><p><a className="underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p></div>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2"><Link className="underline" href="/mentions-legales">Mentions légales</Link><Link className="underline" href="/politique-confidentialite">Politique de confidentialité</Link><Link className="underline" href="/cgu">CGU</Link></div>
         </div>
       </footer>
     </div>
