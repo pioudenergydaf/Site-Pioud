@@ -8,7 +8,7 @@ import { SimulatorPromo } from "@/components/layout/simulator-promo";
 
 // Routes qui gèrent leur propre layout (pas de header/footer du site
 // principal) — pages d'atterrissage publicitaires autonomes.
-const STANDALONE_PREFIXES = ["/pac"];
+const STANDALONE_PREFIXES = ["/pac", "/parrainage"];
 
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -29,3 +29,4 @@ export function SiteChrome({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
