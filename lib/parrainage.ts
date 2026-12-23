@@ -1,7 +1,7 @@
 export const PARRAINAGE_DEADLINE = "2027-01-31T23:59:59+01:00";
 export const PARRAINAGE_CONSENT = {
   parrain: "Je confirme que mon proche m'a expressément demandé d'enregistrer sa demande, m'a autorisé à transmettre ses coordonnées et souhaite être contacté par Pioud Energy pour l'étude de ce projet.",
-  filleul: "Je souhaite être contacté(e) par Pioud Energy pour l'étude de ma demande de parrainage.",
+  filleul: "Je demande expressément à Pioud Energy de me rappeler au sujet de mon projet de pompe à chaleur et de ma demande de parrainage.",
 } as const;
 
 export const HEATINGS = ["Gaz", "Fioul", "Charbon", "Autre", "Je ne sais pas"] as const;
