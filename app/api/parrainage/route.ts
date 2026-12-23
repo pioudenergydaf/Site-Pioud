@@ -55,8 +55,9 @@ export async function POST(request: Request) {
     ["Déclaration d'accord", PARRAINAGE_CONSENT[lead.role]],
     ["Source", "parrainage-noel-2026"],
   ];
-  const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n") + "\n\nPrime à confirmer après étude. Ne contacter le proche qu'au sujet de sa demande.";
-  const html = `<h2>Nouveau parrainage de Noël – Pioud Energy</h2><table cellpadding="8" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><th align="left">${escape(label)}</th><td>${escape(value)}</td></tr>`).join("")}</table><p>Prime à confirmer après étude. Ne contacter le proche qu'au sujet de sa demande.</p>`;
+  const guidance = lead.role === "parrain" ? "Inscription indirecte : ne pas rappeler le proche sur la seule déclaration du parrain. Attendre une demande de rappel explicite du proche et conserver sa preuve. Informer le proche de la provenance de ses données et de ses droits conformément à l’article 14 du RGPD." : "Demande directe : conserver la preuve de la demande expresse. Rappeler uniquement pour ce projet dans les cinq jours ouvrables suivant la demande.";
+  const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n") + "\n\nPrime à confirmer après étude. " + guidance;
+  const html = `<h2>Nouveau parrainage de Noël – Pioud Energy</h2><table cellpadding="8" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><th align="left">${escape(label)}</th><td>${escape(value)}</td></tr>`).join("")}</table><p>Prime à confirmer après étude. ${escape(guidance)}</p>`;
   const result = await sendMail(new Resend(apiKey), {
     from: sender.from, to: recipients, subject: "Nouveau parrainage Noël – Pioud Energy", html, text,
     replyTo: lead.role === "filleul" ? lead.candidateEmail || undefined : undefined,
