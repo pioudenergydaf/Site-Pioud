@@ -1,17 +1,40 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { CheckCircle2, UserRound, UsersRound } from "lucide-react";
 import { TurnstileWidget } from "@/components/contact/turnstile-widget";
 import { HEATINGS, PARRAINAGE_CONSENT, type ReferralRole } from "@/lib/parrainage";
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-type State = { status: "idle" | "sending" | "success" | "error"; message: string };
+type State = { status: "idle" | "sending" | "success" | "error"; message: string; code?: string };
 
 export function ReferralForm() {
   const [role, setRole] = useState<ReferralRole>("parrain");
   const [state, setState] = useState<State>({ status: "idle", message: "" });
   const [widgetKey, setWidgetKey] = useState(0);
   const sending = state.status === "sending";
+  const [sharedCode, setSharedCode] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  // Lien envoyé par le parrain : parcours filleul et code déjà remplis.
+  useEffect(() => {
+    const code = (new URLSearchParams(window.location.search).get("code") || "").toUpperCase();
+    if (/^PIOUD-[2-9A-HJKMNP-Z]{6}$/.test(code)) {
+      setSharedCode(code);
+      setRole("filleul");
+      setWidgetKey(value => value + 1);
+    }
+  }, []);
+
+  async function share(code: string) {
+    const url = `${window.location.origin}/parrainage?code=${code}`;
+    const text = `Je te parraine chez Pioud Energy. Mon code : ${code}`;
+    try {
+      if (navigator.share) await navigator.share({ text, url });
+      else { await navigator.clipboard.writeText(`${text} ${url}`); setCopied(true); }
+    } catch {
+      // Partage annulé ou presse-papiers indisponible : le code reste affiché.
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,9 +48,9 @@ export function ReferralForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, role, consent: data.consent === "accepted" }),
       });
-      const result = await response.json() as { success?: boolean; message?: string };
+      const result = await response.json() as { success?: boolean; message?: string; code?: string };
       if (!response.ok || !result.success) throw new Error(result.message || "Envoi impossible. Veuillez réessayer.");
-      setState({ status: "success", message: result.message || "Votre demande a bien été enregistrée." });
+      setState({ status: "success", message: result.message || "Votre demande a bien été enregistrée.", code: result.code });
       form.reset();
     } catch (error) {
       setState({ status: "error", message: error instanceof Error ? error.message : "Envoi impossible. Veuillez réessayer." });
@@ -52,6 +75,12 @@ export function ReferralForm() {
           <CheckCircle2 className="mb-3 h-8 w-8 text-emerald-700" aria-hidden="true"/>
           <h3 className="text-2xl">Merci pour votre confiance !</h3>
           <p className="mt-2 text-ink-muted">{state.message}</p>
+          {state.code && <div className="mt-4 rounded-xl border-2 border-dashed border-emerald-700 bg-white p-4 text-center">
+            <p className="text-sm text-ink-muted">Votre code parrainage</p>
+            <p className="mt-1 select-all text-2xl font-bold tracking-widest text-forest">{state.code}</p>
+            <p className="mt-2 text-sm text-ink-muted">{role === "parrain" ? "Envoyez le lien à votre proche : le code sera déjà rempli." : "Notez-le et communiquez-le à Sarah lors de votre échange."}</p>
+            {role === "parrain" && <button type="button" onClick={() => share(state.code!)} className="btn-primary mt-3 w-full justify-center">{copied ? "Lien copié" : "Envoyer à mon proche"}</button>}
+          </div>}
           <p className="mt-2 text-sm text-ink-muted">Le montant de la prime sera confirmé après étude du dossier.</p>
           <button type="button" onClick={() => setState({ status: "idle", message: "" })} className="btn-secondary mt-4">Enregistrer un autre parrainage</button>
         </div>
@@ -87,6 +116,9 @@ export function ReferralForm() {
               </label>
             </div>
           </fieldset>
+          {role === "filleul" && <label className="block text-sm font-medium text-ink-muted">Code parrainage (facultatif)
+            <input name="referralCode" key={sharedCode} defaultValue={sharedCode} maxLength={12} autoCapitalize="characters" autoComplete="off" className="pac-input mt-1 uppercase" placeholder="PIOUD-XXXXXX"/>
+          </label>}
           {role === "parrain" && <p className="text-sm text-ink-muted">Inscrivez votre proche uniquement à sa demande. Invitez-le à confirmer lui-même sa demande sur cette page avant tout rappel. Vous pouvez aussi lui transmettre les coordonnées de Sarah.</p>}
           <label className="flex items-start gap-3 rounded-xl bg-cream-soft p-3 text-sm text-ink-muted">
             <input name="consent" value="accepted" type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-emerald-700"/>

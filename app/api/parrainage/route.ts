@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { parseRecipients, resolveSender, sendMail } from "@/lib/mailer";
@@ -7,6 +8,14 @@ import { parseReferral, PARRAINAGE_CONSENT, PARRAINAGE_DEADLINE } from "@/lib/pa
 export const runtime = "nodejs";
 const fail = (message: string, status: number) => NextResponse.json({ success: false, message }, { status });
 const escape = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+// Sans caractères ambigus (0/O, 1/I/L).
+const CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const newCode = () => "PIOUD-" + Array.from({ length: 6 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join("");
+const readCode = (value: unknown) => {
+  const code = typeof value === "string" ? value.trim().toUpperCase() : "";
+  return /^PIOUD-[2-9A-HJKMNP-Z]{6}$/.test(code) ? code : "";
+};
 
 export async function POST(request: Request) {
   if (Date.now() > Date.parse(PARRAINAGE_DEADLINE)) return fail("L'offre de parrainage de Noël est terminée.", 410);
@@ -42,7 +51,12 @@ export async function POST(request: Request) {
   if (!apiKey || !recipients.length) return fail("Service d'envoi indisponible. Merci de réessayer.", 503);
   const sender = resolveSender(process.env.CONTACT_SENDER_EMAIL);
   const date = meta.receivedAt.toISOString();
+  // Le filleul peut reprendre le code de son parrain pour relier les deux demandes.
+  const given = lead.role === "filleul" ? readCode(payload.referralCode) : "";
+  if (lead.role === "filleul" && !given && typeof payload.referralCode === "string" && payload.referralCode.trim()) return fail("Code parrainage invalide (format PIOUD-XXXXXX). Corrigez-le ou laissez le champ vide.", 422);
+  const code = given || newCode();
   const rows: [string, string][] = [
+    [given ? "Code parrainage (saisi par le filleul)" : "Code parrainage (attribué)", code],
     ["Parcours", lead.role === "parrain" ? "Inscription par le parrain (à la demande du proche)" : "Inscription par le filleul"],
     ["Parrain", lead.sponsorName],
     ["Téléphone du parrain", lead.sponsorPhone || "Non renseigné"],
@@ -59,9 +73,9 @@ export async function POST(request: Request) {
   const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n") + "\n\nPrime à confirmer après étude. " + guidance;
   const html = `<h2>Nouveau parrainage de Noël – Pioud Energy</h2><table cellpadding="8" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><th align="left">${escape(label)}</th><td>${escape(value)}</td></tr>`).join("")}</table><p>Prime à confirmer après étude. ${escape(guidance)}</p>`;
   const result = await sendMail(new Resend(apiKey), {
-    from: sender.from, to: recipients, subject: "Nouveau parrainage Noël – Pioud Energy", html, text,
+    from: sender.from, to: recipients, subject: `Nouveau parrainage Noël – Pioud Energy – ${code}`, html, text,
     replyTo: lead.role === "filleul" ? lead.candidateEmail || undefined : undefined,
   }, "parrainage");
   if (!result.ok || !result.id) return fail("La demande n'a pas pu être transmise. Réessayez ou contactez Sarah.", 502);
-  return NextResponse.json({ success: true, message: "Votre demande a bien été transmise à notre équipe." });
+  return NextResponse.json({ success: true, message: "Votre demande a bien été transmise à notre équipe.", code });
 }
