@@ -82,7 +82,7 @@ export function ReferralForm() {
             <p className="mt-2 text-sm text-ink-muted">{role === "parrain" ? "Envoyez le lien à votre proche : le code sera déjà rempli." : "Notez-le et communiquez-le à Sarah lors de votre échange."}</p>
             {role === "parrain" && <div className="mt-3 grid grid-cols-3 gap-2">
               {shareLinks(state.code).map(({ label, href, Icon, color }) => (
-                <a key={label} href={href} target={label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className={`flex flex-col items-center gap-1 rounded-xl px-2 py-3 text-sm font-semibold text-white transition hover:brightness-95 ${color}`}>
+                <a key={label} href={href} target={label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className={`flex flex-col items-center gap-1 rounded-xl px-0.5 py-3 text-xs font-semibold text-white transition hover:brightness-95 ${color}`}>
                   <Icon className="h-6 w-6" aria-hidden="true" />{label}
                 </a>
               ))}
