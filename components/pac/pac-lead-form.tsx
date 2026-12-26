@@ -1,5 +1,6 @@
 "use client";
 
+import { Preferences } from "@/components/preferences";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, CheckCircle2, Info } from "lucide-react";
 import Image from "next/image";
@@ -416,6 +417,8 @@ export function PacLeadForm() {
       email: contact.email.trim(),
       phone: normalizePhone(contact.phone),
       housing,
+      newsletter: formData.get("newsletter"),
+      followUp: formData.get("followUp"),
       consent: true,
       consentText: CONSENT_TEXT,
       attribution: readStoredAttribution(),
@@ -788,6 +791,7 @@ export function PacLeadForm() {
                   </Link>
                 </span>
               </label>
+              <Preferences />
 
               {turnstileSiteKey ? (
                 <div className="mt-4">

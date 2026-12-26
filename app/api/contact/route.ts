@@ -1,3 +1,4 @@
+import { preferenceRecord } from "@/lib/preferences";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { parseRecipients, resolveSender, sendMail } from "@/lib/mailer";
@@ -92,6 +93,8 @@ function buildEmail(payload: ContactPayload) {
     phone ? ["Téléphone", phone] : null,
     subject ? ["Sujet", subject] : null,
   ].filter(Boolean) as Array<[string, string]>;
+
+  lines.push(...Object.entries(preferenceRecord(payload, payload.source === "simulateur" ? "simulateur" : "contact")));
 
   const html = `
     <h2>Nouveau message depuis le site Pioud Energy</h2>

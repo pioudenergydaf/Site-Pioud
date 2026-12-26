@@ -1,5 +1,6 @@
 "use client";
 
+import { Preferences } from "@/components/preferences";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Building,
@@ -42,6 +43,8 @@ type LeadForm = {
   address: string;
   city: string;
   postalCode: string;
+  newsletter: boolean;
+  followUp: boolean;
   consent: boolean;
 };
 
@@ -106,7 +109,7 @@ export function SimulatorWizard() {
     address: "",
     city: "",
     postalCode: "",
-    consent: false,
+    newsletter: false, followUp: false, consent: false,
   });
 
   const progress = useMemo(() => (step / STEPS_COUNT) * 100, [step]);
@@ -205,6 +208,12 @@ export function SimulatorWizard() {
     const payload = {
       formType: "contact" as const,
       source: "simulateur",
+      name: [leadForm.firstName.trim(), leadForm.lastName.trim()].join(" "),
+      email: leadForm.email.trim(),
+      phone: normalizePhone(leadForm.phone),
+      newsletter: leadForm.newsletter ? "yes" : undefined,
+      followUp: leadForm.followUp ? "yes" : undefined,
+      subject: "Demande du simulateur",
       profile,
       selectedWorks,
       project: {
@@ -232,7 +241,12 @@ export function SimulatorWizard() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          ...payload,
+          message: [`Profil : ${profile}`, `Travaux : ${selectedWorks.join(", ")}`,
+            `Adresse : ${payload.lead.address}, ${payload.lead.postalCode} ${payload.lead.city}`,
+            JSON.stringify(payload.project)].join("\n"),
+        }),
       });
 
       if (!response.ok) {
@@ -272,7 +286,7 @@ export function SimulatorWizard() {
       address: "",
       city: "",
       postalCode: "",
-      consent: false,
+      newsletter: false, followUp: false, consent: false,
     });
   };
 
@@ -681,6 +695,7 @@ export function SimulatorWizard() {
                 demande, conformément à la politique de confidentialité.
               </span>
             </label>
+            <Preferences values={leadForm} onChange={handleLeadFieldChange} />
 
             {formError ? (
               <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
