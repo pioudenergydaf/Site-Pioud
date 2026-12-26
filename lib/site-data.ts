@@ -4,7 +4,7 @@ export const siteConfig = {
     "Pioud Energy accompagne particuliers, professionnels, collectivités et grands comptes dans la valorisation des Certificats d'Économies d'Énergie.",
   url: "https://pioudenergy.fr",
   simulatorUrl: "https://pioudenergy.fr/simulateur",
-  email: "philippe.chretien@pioudenergy.fr",
+  email: "filip.chretien@pioudenergy.fr",
   address: "32 Rue de Paris, 92100 Boulogne-Billancourt",
   legalName: "PIOUD ENERGY SAS",
   siren: "927 628 446",

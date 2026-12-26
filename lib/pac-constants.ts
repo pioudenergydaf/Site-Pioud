@@ -43,7 +43,7 @@ export const INCOME_BANDS: { id: IncomeBand; label: string; hint: string }[] = (
 // Texte exact de la case RGPD (affiché dans le formulaire et archivé dans
 // la preuve de consentement de chaque lead).
 export const CONSENT_TEXT =
-  "J'accepte que Pioud Energy me recontacte au sujet de ma demande. Données conservées 3 ans, droits d'accès et d'opposition : philippe.chretien@pioudenergy.fr. Politique de confidentialité : https://www.pioudenergy.fr/politique-confidentialite";
+  "J'accepte que Pioud Energy me recontacte au sujet de ma demande. Données conservées 3 ans, droits d'accès et d'opposition : filip.chretien@pioudenergy.fr. Politique de confidentialité : https://www.pioudenergy.fr/politique-confidentialite";
 
 // Mentions de conformité (DGCCRF/DDPP) à afficher avec tout montant.
 export const MENTION_MONTANT_INDICATIF =
