@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { CheckCircle2, UserRound, UsersRound } from "lucide-react";
+import { CheckCircle2, Mail, MessageCircle, Smartphone, UserRound, UsersRound } from "lucide-react";
 import { TurnstileWidget } from "@/components/contact/turnstile-widget";
 import { HEATINGS, PARRAINAGE_CONSENT, type ReferralRole } from "@/lib/parrainage";
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -13,7 +13,6 @@ export function ReferralForm() {
   const [widgetKey, setWidgetKey] = useState(0);
   const sending = state.status === "sending";
   const [sharedCode, setSharedCode] = useState("");
-  const [copied, setCopied] = useState(false);
 
   // Lien envoyé par le parrain : parcours filleul et code déjà remplis.
   useEffect(() => {
@@ -25,15 +24,16 @@ export function ReferralForm() {
     }
   }, []);
 
-  async function share(code: string) {
-    const url = `${window.location.origin}/parrainage?code=${code}`;
-    const text = `Je te parraine chez Pioud Energy. Mon code : ${code}`;
-    try {
-      if (navigator.share) await navigator.share({ text, url });
-      else { await navigator.clipboard.writeText(`${text} ${url}`); setCopied(true); }
-    } catch {
-      // Partage annulé ou presse-papiers indisponible : le code reste affiché.
-    }
+  // Ouvre WhatsApp, Messages ou la messagerie avec le texte et le lien déjà écrits.
+  function shareLinks(code: string) {
+    const url = `https://pioudenergy.fr/parrainage?code=${code}`;
+    const message = `Je te parraine chez Pioud Energy. Mon code : ${code}. Fais ta demande ici : ${url}`;
+    const body = encodeURIComponent(message);
+    return [
+      { label: "WhatsApp", href: `https://wa.me/?text=${body}`, Icon: MessageCircle },
+      { label: "SMS", href: `sms:?&body=${body}`, Icon: Smartphone },
+      { label: "E-mail", href: `mailto:?subject=${encodeURIComponent("Mon parrainage Pioud Energy")}&body=${body}`, Icon: Mail },
+    ];
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -79,7 +79,13 @@ export function ReferralForm() {
             <p className="text-sm text-ink-muted">Votre code parrainage</p>
             <p className="mt-1 select-all text-2xl font-bold tracking-widest text-forest">{state.code}</p>
             <p className="mt-2 text-sm text-ink-muted">{role === "parrain" ? "Envoyez le lien à votre proche : le code sera déjà rempli." : "Notez-le et communiquez-le à Sarah lors de votre échange."}</p>
-            {role === "parrain" && <button type="button" onClick={() => share(state.code!)} className="btn-primary mt-3 w-full justify-center">{copied ? "Lien copié" : "Envoyer à mon proche"}</button>}
+            {role === "parrain" && <div className="mt-3 grid grid-cols-3 gap-2">
+              {shareLinks(state.code).map(({ label, href, Icon }) => (
+                <a key={label} href={href} target={label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className="flex flex-col items-center gap-1 rounded-xl bg-emerald-700 px-2 py-3 text-sm font-semibold text-white hover:bg-emerald-800">
+                  <Icon className="h-5 w-5" aria-hidden="true" />{label}
+                </a>
+              ))}
+            </div>}
           </div>}
           <p className="mt-2 text-sm text-ink-muted">Le montant de la prime sera confirmé après étude du dossier.</p>
           <button type="button" onClick={() => setState({ status: "idle", message: "" })} className="btn-secondary mt-4">Enregistrer un autre parrainage</button>
