@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { CheckCircle2, Mail, MessageCircle, Smartphone, UserRound, UsersRound } from "lucide-react";
+import { CheckCircle2, Mail, MessageCircle, UserRound, UsersRound } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { TurnstileWidget } from "@/components/contact/turnstile-widget";
 import { HEATINGS, PARRAINAGE_CONSENT, type ReferralRole } from "@/lib/parrainage";
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -30,9 +31,9 @@ export function ReferralForm() {
     const message = `Je te parraine chez Pioud Energy. Mon code : ${code}. Fais ta demande ici : ${url}`;
     const body = encodeURIComponent(message);
     return [
-      { label: "WhatsApp", href: `https://wa.me/?text=${body}`, Icon: MessageCircle },
-      { label: "SMS", href: `sms:?&body=${body}`, Icon: Smartphone },
-      { label: "E-mail", href: `mailto:?subject=${encodeURIComponent("Mon parrainage Pioud Energy")}&body=${body}`, Icon: Mail },
+      { label: "WhatsApp", href: `https://wa.me/?text=${body}`, Icon: FaWhatsapp, color: "bg-[#25D366]" },
+      { label: "SMS", href: `sms:?&body=${body}`, Icon: MessageCircle, color: "bg-[#34C759]" },
+      { label: "E-mail", href: `mailto:?subject=${encodeURIComponent("Mon parrainage Pioud Energy")}&body=${body}`, Icon: Mail, color: "bg-[#007AFF]" },
     ];
   }
 
@@ -80,9 +81,9 @@ export function ReferralForm() {
             <p className="mt-1 select-all text-2xl font-bold tracking-widest text-forest">{state.code}</p>
             <p className="mt-2 text-sm text-ink-muted">{role === "parrain" ? "Envoyez le lien à votre proche : le code sera déjà rempli." : "Notez-le et communiquez-le à Sarah lors de votre échange."}</p>
             {role === "parrain" && <div className="mt-3 grid grid-cols-3 gap-2">
-              {shareLinks(state.code).map(({ label, href, Icon }) => (
-                <a key={label} href={href} target={label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className="flex flex-col items-center gap-1 rounded-xl bg-emerald-700 px-2 py-3 text-sm font-semibold text-white hover:bg-emerald-800">
-                  <Icon className="h-5 w-5" aria-hidden="true" />{label}
+              {shareLinks(state.code).map(({ label, href, Icon, color }) => (
+                <a key={label} href={href} target={label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className={`flex flex-col items-center gap-1 rounded-xl px-2 py-3 text-sm font-semibold text-white transition hover:brightness-95 ${color}`}>
+                  <Icon className="h-6 w-6" aria-hidden="true" />{label}
                 </a>
               ))}
             </div>}
