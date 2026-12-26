@@ -114,6 +114,7 @@ export default function PolitiqueConfidentialitePage() {
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-ink">3. Finalités du traitement</h2>
           <ul className="list-disc space-y-1 pl-5 text-ink-muted">
+            <li>Sur votre accord facultatif et distinct pour chaque canal, envoyer une lettre mensuelle de conseils par e-mail ou effectuer un appel de suivi après installation. Nous enregistrons le choix, son libellé en cas d’accord, sa date et le formulaire utilisé. Vous pouvez retirer chaque accord à tout moment en écrivant à contact@pioudenergy.fr, sans effet sur votre demande.</li>
             <li>Répondre à votre demande de contact ou d&apos;estimation.</li>
             <li>Enregistrer les demandes de parrainage, identifier le parrain, étudier la demande du filleul et gérer la prime éventuelle. Si le parrain inscrit un proche, il doit le faire à sa demande expresse et avec son accord préalable. Lorsque les données sont transmises par le parrain, il en est la source ; le filleul est informé de cette provenance et des modalités du traitement dès que possible, au plus tard au premier contact ou dans un délai d&apos;un mois. Un rappel n&apos;est effectué qu&apos;en réponse à une demande explicite du filleul et dans les cinq jours ouvrables suivant cette demande, pour le seul projet demandé. Les données du parrainage ne sont pas utilisées pour des campagnes de prospection non sollicitées.</li>
             <li>

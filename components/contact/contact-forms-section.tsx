@@ -1,5 +1,6 @@
 "use client";
 
+import { Preferences } from "@/components/preferences";
 import { FormEvent, useMemo, useState } from "react";
 import { Clock3, MapPin } from "lucide-react";
 import Link from "next/link";
@@ -209,6 +210,7 @@ export function ContactFormsSection({
                   de PIOUD ENERGY.
                 </span>
               </label>
+              <Preferences />
 
               {turnstileSiteKey ? (
                 <TurnstileWidget siteKey={turnstileSiteKey} />

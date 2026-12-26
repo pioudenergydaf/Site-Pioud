@@ -1,3 +1,4 @@
+import { preferenceRecord } from "@/lib/preferences";
 // Traitement serveur des leads de la landing /pac (appelé par /api/contact
 // quand source === "pac-landing") : validation, rate-limit, e-mail interne
 // avec preuve de consentement, ligne Google Sheet via webhook, e-mail de
@@ -40,6 +41,7 @@ import {
 import { siteConfig } from "@/lib/site-data";
 
 export type PacLead = {
+  preferences: ReturnType<typeof preferenceRecord>;
   flow: Flow;
   firstName: string;
   lastName: string;
@@ -143,7 +145,7 @@ export function parsePacLead(
   if (landingUrl) attribution.landingUrl = landingUrl;
   if (referrer) attribution.referrer = referrer;
 
-  const base = { firstName, lastName, email, phone, housing, attribution };
+  const base = { preferences: preferenceRecord(payload, housing === "maison" ? "pac" : "pac-copro"), firstName, lastName, email, phone, housing, attribution };
   const flow = flowFor(housing);
 
   if (flow === "maison") {
@@ -325,6 +327,7 @@ export function buildInternalEmail(lead: PacLead, meta: ClientMeta, antiSpamWarn
   ];
   const source = sourceRows(lead.attribution);
   const proof: Row[] = [
+    ...Object.entries(lead.preferences),
     ["Date", day],
     ["Heure (Paris)", time],
     ["Adresse IP", meta.ip],
@@ -494,6 +497,7 @@ export function buildWebhookRow(lead: PacLead, meta: ClientMeta): Record<string,
     page_entree: lead.attribution.landingUrl ?? "",
     referent: lead.attribution.referrer ?? "",
     consentement: "oui",
+    ...lead.preferences,
     consentement_texte: CONSENT_TEXT,
     ip: meta.ip,
     user_agent: meta.userAgent,
