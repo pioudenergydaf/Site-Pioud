@@ -372,7 +372,7 @@ const CONFIRMATION = {
       "Merci pour votre demande d'estimation pour une pompe à chaleur air/eau. Voici le récapitulatif de vos réponses.",
     steps: [
       "Un conseiller Pioud Energy vous appelle sous 24 h ouvrées pour confirmer votre éligibilité.",
-      "Visite technique à domicile pour dimensionner la pompe à chaleur adaptée.",
+      "Nous étudions votre logement pour vous proposer une pompe à chaleur adaptée.",
       "Devis détaillé, aides CEE et MaPrimeRénov' déjà déduites.",
     ],
   },
@@ -382,7 +382,7 @@ const CONFIRMATION = {
       "Merci pour votre demande d'étude pour une pompe à chaleur collective. Voici le récapitulatif de vos réponses.",
     steps: [
       "Un conseiller Pioud Energy vous appelle sous 48 h ouvrées pour cadrer l'étude gratuite.",
-      "Visite technique de la chaufferie et de l'immeuble.",
+      "Nous analysons les caractéristiques de la chaufferie et de l'immeuble.",
       "Étude et chiffrage, prime CEE BAR-TH-179 (Coup de pouce chauffage collectif) déduite.",
     ],
   },
@@ -392,7 +392,7 @@ const CONFIRMATION = {
       "Merci pour votre demande. Le chauffage de votre immeuble étant individuel, la pompe à chaleur collective ne s'applique pas : nous étudions une solution individuelle avec vous.",
     steps: [
       "Un conseiller Pioud Energy vous appelle sous 24 h ouvrées pour étudier votre situation.",
-      "Visite technique de votre logement si une solution individuelle est envisageable.",
+      "Nous vérifions si une solution individuelle convient à votre logement.",
       "Devis détaillé, aides éventuelles déjà déduites.",
     ],
   },
@@ -408,7 +408,7 @@ export function buildConfirmationEmail(lead: PacLead, meta: ClientMeta) {
         : CONFIRMATION.individual;
   const recap = answerRows(lead).filter(([label]) => label !== "Tranche de revenus");
   const legal = [
-    "Les montants indiqués sont des estimations indicatives calculées à partir de vos déclarations. Ils ne constituent pas un engagement contractuel et seront confirmés après visite technique et vérification de votre éligibilité par les organismes compétents (Anah, obligés CEE).",
+    "Les montants indiqués sont des estimations indicatives calculées à partir de vos déclarations. Ils ne constituent pas un engagement contractuel et seront confirmés après étude de votre dossier et vérification de votre éligibilité par les organismes compétents (Anah, obligés CEE).",
     `Pioud Energy SAS (SIREN 927 628 446, ${siteConfig.address}) intervient en qualité de mandataire CEE et d'installateur certifié RGE QualiPAC. Les aides MaPrimeRénov' et CEE sont versées par les organismes compétents, sous conditions de ressources et d'éligibilité.`,
     "Vous disposez d'un délai de rétractation de 14 jours à compter de la signature de tout devis. Aucun engagement n'est pris à ce stade.",
     `Protection de vos données : vos informations sont traitées par Pioud Energy pour répondre à votre demande, sur la base de votre consentement (art. 6.1.a RGPD). Elles sont conservées 3 ans après notre dernier contact et ne sont transmises à aucun tiers à des fins commerciales. Vous pouvez à tout moment accéder à vos données, les rectifier, les supprimer ou retirer votre consentement en écrivant à ${siteConfig.email}. Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr).`,

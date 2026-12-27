@@ -47,7 +47,7 @@ export const CONSENT_TEXT =
 
 // Mentions de conformité (DGCCRF/DDPP) à afficher avec tout montant.
 export const MENTION_MONTANT_INDICATIF =
-  "Montant indicatif, sous conditions de ressources et d'éligibilité, soumis à visite technique.";
+  "Montant indicatif, sous conditions de ressources et d'éligibilité et sous réserve de vérification du dossier.";
 export const MENTION_ZERO_RESTE =
   "pour les ménages très modestes remplaçant une chaudière fioul, gaz ou charbon, selon devis";
 export const MENTION_INTERMEDIAIRE =

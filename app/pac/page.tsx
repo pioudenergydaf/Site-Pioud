@@ -123,51 +123,29 @@ const trustItems: { label: string; sublabel: string; logo: TrustLogo }[] = [
   },
 ];
 
-// La séquence porte l'information : les numéros sont le marqueur principal.
 const steps = [
   {
-    title: "Éligibilité sous 24 h",
-    description: "Nous étudions votre profil et confirmons votre éligibilité aux aides 2026.",
-  },
-  {
-    title: "Visite technique",
-    description: "Un technicien évalue votre logement et dimensionne la PAC adaptée.",
-  },
-  {
-    title: "Devis aides déduites",
-    description: "Vous recevez un devis détaillé, aides CEE et MaPrimeRénov' déjà déduites.",
-  },
-  {
-    title: "Installation RGE",
-    description: "Pose réalisée par un installateur certifié RGE QualiPAC, garantie décennale.",
-  },
-];
-
-// Inclusions (ce qui est pris en charge), pas des étapes : le déroulé
-// chronologique est déjà dans la section « Comment ça se passe ».
-const inclusions = [
-  {
-    title: "Visite technique à domicile",
+    title: "Vérification de votre éligibilité",
     description:
-      "Un technicien évalue votre logement, vérifie la compatibilité et dimensionne la pompe à chaleur adaptée.",
+      "Nous étudions votre situation et estimons les aides auxquelles vous pouvez prétendre.",
     icon: ClipboardCheck,
   },
   {
-    title: "Dossier d'aides monté par nos soins",
+    title: "Étude personnalisée de votre projet",
     description:
-      "MaPrimeRénov' et prime CEE : constitution, dépôt et suivi du dossier jusqu'au versement, sans frais de dossier.",
-    icon: FileCheck2,
-  },
-  {
-    title: "Devis unique, aides déjà déduites",
-    description:
-      "Vous recevez un devis clair avec les aides directement soustraites : 0 € d'avance sur la part financée.",
+      "Nous analysons les caractéristiques de votre logement pour vous proposer une pompe à chaleur adaptée.",
     icon: BadgeCheck,
   },
   {
-    title: "Pose et mise en service RGE QualiPAC",
+    title: "Devis et démarches administratives",
     description:
-      "Installation par un professionnel certifié, mise en service et garantie décennale incluses.",
+      "Nous déduisons les aides de votre devis et prenons en charge votre dossier administratif.",
+    icon: FileCheck2,
+  },
+  {
+    title: "Installation et mise en service",
+    description:
+      "Nos installateurs qualifiés RGE réalisent les travaux et assurent la mise en service de votre équipement.",
     icon: Wrench,
   },
 ];
@@ -324,7 +302,7 @@ export default function PacLandingPage() {
           </ul>
 
           <p className="mt-6 text-xs text-slate-400">
-            Le modèle proposé est déterminé lors de la visite technique selon votre logement et
+            Le choix du modèle dépend de votre logement et de
             votre installation existante.
           </p>
         </div>
@@ -455,16 +433,13 @@ export default function PacLandingPage() {
       <section className="border-t border-ink/10">
         <div className="section-shell grid gap-10 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <h2 className={h2Class}>Ce que comprend l&apos;accompagnement</h2>
+            <h2 className={h2Class}>Votre projet en 4 étapes</h2>
             <p className={`mt-6 ${leadClass} lg:text-lg`}>
-              Pioud Energy s&apos;occupe de tout, de la première visite jusqu&apos;au versement
-              de la prime. Votre prime CEE (fiche BAR-TH-171, Coup de pouce x5 : de 5 000 € à
-              12 000 €) et MaPrimeRénov&apos; sont déduites directement de votre devis : aucune
-              avance de votre part sur la part financée.
+              Un conseiller Pioud Energy vous rappelle sous 24 h ouvrées après votre demande.
             </p>
           </div>
-          <ul className="divide-y divide-ink/10 lg:col-span-7 lg:col-start-6">
-            {inclusions.map((item) => (
+          <ol className="divide-y divide-ink/10 lg:col-span-7 lg:col-start-6">
+            {steps.map((item) => (
               <li key={item.title} className="flex gap-4 py-7 first:pt-0">
                 <item.icon
                   aria-hidden
@@ -475,35 +450,6 @@ export default function PacLandingPage() {
                   <h3 className="text-xl font-semibold leading-snug text-ink">{item.title}</h3>
                   <p className="mt-2 text-base leading-relaxed text-ink-muted">{item.description}</p>
                 </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 6. Déroulé : quatre colonnes numérotées, sans cartes */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="section-shell">
-          <div className="grid gap-8 lg:grid-cols-12">
-            <h2 className={`${h2Class} lg:col-span-5`}>Comment ça se passe</h2>
-            <p className={`${leadClass} lg:col-span-6 lg:col-start-7 lg:self-end lg:text-lg`}>
-              Quatre étapes, un seul interlocuteur. Le premier échange a lieu sous 24 h ouvrées
-              après votre demande.
-            </p>
-          </div>
-          <ol className="mt-14 grid gap-10 border-t border-ink/10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {steps.map((step, index) => (
-              <li key={step.title} className="pt-6 lg:border-l lg:border-ink/10 lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
-                <span
-                  aria-hidden
-                  className="block font-display text-6xl font-light leading-none tracking-[-0.02em] text-emerald-600/80"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-6 text-xl font-semibold leading-snug text-ink">{step.title}</h3>
-                <p className="mt-2 max-w-[34ch] text-base leading-relaxed text-ink-muted">
-                  {step.description}
-                </p>
               </li>
             ))}
           </ol>
@@ -531,7 +477,7 @@ export default function PacLandingPage() {
           <div className="lg:col-span-4">
             <h2 className={h2Class}>Questions fréquentes</h2>
             <p className={`mt-6 ${leadClass} lg:text-lg`}>
-              Les réponses aux questions que l&apos;on nous pose avant la visite technique.
+              Retrouvez les réponses aux questions fréquentes sur votre projet de pompe à chaleur.
             </p>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
