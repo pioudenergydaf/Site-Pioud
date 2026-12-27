@@ -681,12 +681,12 @@ export function PacLeadForm() {
               {estimate.kind === "amount" ? (
                 <p className="mt-4 text-sm leading-relaxed text-ink-muted">
                   Recevez votre étude détaillée : un conseiller Pioud Energy confirme ce
-                  chiffrage sur devis après visite technique.
+                  chiffrage sur devis après étude de votre dossier.
                 </p>
               ) : estimate.kind === "collective" ? (
                 <p className="mt-4 text-sm leading-relaxed text-ink-muted">
                   Sous conditions d&apos;éligibilité. Un conseiller Pioud Energy cadre
-                  l&apos;étude avec vous après visite technique de la chaufferie.
+                  l&apos;étude avec vous en fonction de votre chaufferie.
                 </p>
               ) : null}
             </motion.section>
