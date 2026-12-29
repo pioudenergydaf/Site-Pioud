@@ -51,7 +51,7 @@ const SITE_PHOTO = {
 // Montants alignés sur la carte BAR-TH-171 de /particuliers/chauffage.
 const benefits = [
   "Prime CEE de 5 000 € à 12 000 € déduite du devis, selon revenus et zone climatique",
-  "Démarches MaPrimeRénov' et CEE gérées sans frais par notre équipe",
+  "Démarches CEE gérées sans frais par notre équipe",
   "Installation par un professionnel certifié RGE QualiPAC",
 ];
 
