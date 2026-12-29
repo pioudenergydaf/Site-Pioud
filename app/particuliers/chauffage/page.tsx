@@ -42,13 +42,7 @@ const operations = [
     pdfUrl:
       "https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-TH-113%20vA79-4%20%C3%A0%20compter%20du%2001-01-2026.pdf",
     description:
-      "Chaudière bois ou granulés. Bonification Coup de pouce x5 en remplacement d'une chaudière fossile. Attention : exclue de MaPrimeRénov' en geste seul depuis 2026, mais toujours éligible aux CEE et Coup de pouce.",
-    badges: [
-      {
-        label: "⚠️ Exclu MPR mono-geste en 2026",
-        className: "bg-peach-soft text-forest-soft",
-      },
-    ],
+      "Chaudière bois ou granulés. Bonification Coup de pouce x5 en remplacement d'une chaudière fossile. Éligible aux CEE et Coup de pouce.",
   },
   {
     title: "Appareil indépendant de chauffage au bois",

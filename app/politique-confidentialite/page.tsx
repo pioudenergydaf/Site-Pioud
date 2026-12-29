@@ -120,7 +120,7 @@ export default function PolitiqueConfidentialitePage() {
               Vous recontacter au sujet de cette demande et vous adresser un
               récapitulatif par e-mail.
             </li>
-            <li>Étudier votre éligibilité aux aides (CEE, MaPrimeRénov&apos;) et établir un devis.</li>
+            <li>Étudier votre éligibilité aux aides (CEE) et établir un devis.</li>
             <li>Mesurer l&apos;efficacité de nos campagnes publicitaires, sans profilage.</li>
             <li>Prévenir les abus (anti-spam, limitation du nombre de requêtes).</li>
           </ul>

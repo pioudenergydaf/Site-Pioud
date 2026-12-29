@@ -373,7 +373,7 @@ const CONFIRMATION = {
     steps: [
       "Un conseiller Pioud Energy vous appelle sous 24 h ouvrées pour confirmer votre éligibilité.",
       "Visite technique à domicile pour dimensionner la pompe à chaleur adaptée.",
-      "Devis détaillé, aides CEE et MaPrimeRénov' déjà déduites.",
+      "Devis détaillé, aides CEE déjà déduites.",
     ],
   },
   collective: {
@@ -409,7 +409,7 @@ export function buildConfirmationEmail(lead: PacLead, meta: ClientMeta) {
   const recap = answerRows(lead).filter(([label]) => label !== "Tranche de revenus");
   const legal = [
     "Les montants indiqués sont des estimations indicatives calculées à partir de vos déclarations. Ils ne constituent pas un engagement contractuel et seront confirmés après visite technique et vérification de votre éligibilité par les organismes compétents (Anah, obligés CEE).",
-    `Pioud Energy SAS (SIREN 927 628 446, ${siteConfig.address}) intervient en qualité de mandataire CEE et d'installateur certifié RGE QualiPAC. Les aides MaPrimeRénov' et CEE sont versées par les organismes compétents, sous conditions de ressources et d'éligibilité.`,
+    `Pioud Energy SAS (SIREN 927 628 446, ${siteConfig.address}) intervient en qualité de mandataire CEE et d'installateur certifié RGE QualiPAC. Les aides CEE sont versées par les organismes compétents, sous conditions de ressources et d'éligibilité.`,
     "Vous disposez d'un délai de rétractation de 14 jours à compter de la signature de tout devis. Aucun engagement n'est pris à ce stade.",
     `Protection de vos données : vos informations sont traitées par Pioud Energy pour répondre à votre demande, sur la base de votre consentement (art. 6.1.a RGPD). Elles sont conservées 3 ans après notre dernier contact et ne sont transmises à aucun tiers à des fins commerciales. Vous pouvez à tout moment accéder à vos données, les rectifier, les supprimer ou retirer votre consentement en écrivant à ${siteConfig.email}. Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr).`,
     `Vous recevez cet email car vous avez rempli le formulaire sur pioudenergy.fr le ${day} à ${time} depuis l'adresse IP ${meta.ip}. Si vous n'êtes pas à l'origine de cette demande, écrivez-nous à ${siteConfig.email} et vos données seront supprimées.`,

@@ -29,7 +29,7 @@ const ctaImage = {
 export const metadata: Metadata = {
   title: "Pompe à chaleur air/eau : 0 € d'avance de frais | Pioud Energy",
   description:
-    "Vérifiez en 1 minute votre éligibilité aux aides pour l'installation d'une pompe à chaleur air/eau. Prime CEE de 5 000 € à 12 000 € (fiche BAR-TH-171, Coup de pouce x5) et MaPrimeRénov' déduites du devis, installateur RGE QualiPAC. Montants indicatifs, sous conditions de ressources et d'éligibilité.",
+    "Vérifiez en 1 minute votre éligibilité aux aides pour l'installation d'une pompe à chaleur air/eau. Prime CEE de 5 000 € à 12 000 € (fiche BAR-TH-171, Coup de pouce x5) déduite du devis, installateur RGE QualiPAC. Montants indicatifs, sous conditions de ressources et d'éligibilité.",
   robots: {
     index: false,
     follow: false,
@@ -78,7 +78,6 @@ const LOGO_BASE = "w-auto flex-none mix-blend-multiply";
 const LOGO_CLASS = {
   qualipac: `${LOGO_BASE} h-[52px]`,
   cee: `${LOGO_BASE} h-[56px]`,
-  maprimerenov: `${LOGO_BASE} h-[56px]`,
   coupDePouce: `${LOGO_BASE} h-[64px]`,
   april: `${LOGO_BASE} h-[48px]`,
 };
@@ -107,11 +106,6 @@ const trustItems: { label: string; sublabel: string; logo: TrustLogo }[] = [
     logo: { src: "/logos/cee.png", alt: "Certificats d'Économies d'Énergie", width: 371, height: 366, className: LOGO_CLASS.cee },
   },
   {
-    label: "MaPrimeRénov'",
-    sublabel: "Condition d'accès aux aides",
-    logo: { src: "/logos/rge.png", alt: "MaPrimeRénov'", width: 512, height: 512, className: LOGO_CLASS.maprimerenov },
-  },
-  {
     label: "Coup de pouce x5",
     sublabel: "Prime bonifiée",
     logo: { src: "/logos/coup-de-pouce.png", alt: "Prime Coup de pouce", width: 564, height: 777, className: LOGO_CLASS.coupDePouce },
@@ -135,7 +129,7 @@ const steps = [
   },
   {
     title: "Devis aides déduites",
-    description: "Vous recevez un devis détaillé, aides CEE et MaPrimeRénov' déjà déduites.",
+    description: "Vous recevez un devis détaillé, aides CEE déjà déduites.",
   },
   {
     title: "Installation RGE",
@@ -155,7 +149,7 @@ const inclusions = [
   {
     title: "Dossier d'aides monté par nos soins",
     description:
-      "MaPrimeRénov' et prime CEE : constitution, dépôt et suivi du dossier jusqu'au versement, sans frais de dossier.",
+      "Prime CEE : constitution, dépôt et suivi du dossier jusqu'au versement, sans frais de dossier.",
     icon: FileCheck2,
   },
   {
@@ -333,7 +327,7 @@ export default function PacLandingPage() {
       {/* 3. Garanties : rangée séparée par des filets */}
       <section className="border-b border-ink/10 bg-cream-soft">
         <div className="section-shell">
-          <div className="grid gap-y-6 py-8 sm:grid-cols-2 lg:grid-cols-[auto_repeat(5,minmax(0,1fr))] lg:gap-y-0 lg:py-0">
+          <div className="grid gap-y-6 py-8 sm:grid-cols-2 lg:grid-cols-[auto_repeat(4,minmax(0,1fr))] lg:gap-y-0 lg:py-0">
             <p className="font-display text-xl font-light italic leading-tight text-ink sm:col-span-2 lg:col-span-1 lg:max-w-[12ch] lg:self-center lg:py-8 lg:pr-8">
               Des garanties vérifiables, pas des promesses.
             </p>
@@ -376,7 +370,7 @@ export default function PacLandingPage() {
               chauffage actuel.
             </p>
             <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-ink-muted">
-              Jusqu&apos;à 12 000 € de prime CEE + MaPrimeRénov&apos; déduits du devis. Montant
+              Jusqu&apos;à 12 000 € de prime CEE déduite du devis. Montant
               indicatif, sous conditions d&apos;éligibilité.
             </p>
           </div>
@@ -459,7 +453,7 @@ export default function PacLandingPage() {
             <p className={`mt-6 ${leadClass} lg:text-lg`}>
               Pioud Energy s&apos;occupe de tout, de la première visite jusqu&apos;au versement
               de la prime. Votre prime CEE (fiche BAR-TH-171, Coup de pouce x5 : de 5 000 € à
-              12 000 €) et MaPrimeRénov&apos; sont déduites directement de votre devis : aucune
+              12 000 €) est déduite directement de votre devis : aucune
               avance de votre part sur la part financée.
             </p>
           </div>

@@ -48,7 +48,7 @@ const particuliersThemes = [
   {
     title: "Pompe à chaleur air/eau",
     description:
-      "Prime CEE et MaPrimeRénov' déduites du devis, installation RGE QualiPAC. Vérifiez votre éligibilité en 2 minutes.",
+      "Prime CEE déduite du devis, installation RGE QualiPAC. Vérifiez votre éligibilité en 2 minutes.",
     icon: AirVent,
     href: "/pac",
     cta: "Vérifier mon éligibilité",
@@ -89,7 +89,7 @@ const particuliersThemes = [
 
 const particulierStats = [
   { value: 500000, suffix: "+", label: "logements rénovés chaque année grâce aux CEE" },
-  { value: 12000, suffix: "€", label: "jusqu'à de primes cumulées (CEE + MaPrimeRénov')" },
+  { value: 12000, suffix: "€", label: "de prime CEE maximum" },
   { value: 0, suffix: "€", label: "de condition de revenus pour les CEE" },
   { value: 2, suffix: " ans", label: "ancienneté minimum du logement" },
 ];

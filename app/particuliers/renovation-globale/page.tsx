@@ -23,7 +23,7 @@ const operations = [
     pdfUrl:
       "https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-TH-174%20vA80-3%20%C3%A0%20compter%20du%2017-01-2026.pdf",
     description:
-      "Rénovation d'ampleur avec gain d'au moins 2 classes DPE. Remplace l'ancienne fiche BAR-TH-164 (rénovation globale), abrogée depuis le 1er janvier 2024. Cumulable avec MaPrimeRénov' Rénovation d'ampleur pour les logements E, F ou G.",
+      "Rénovation d'ampleur avec gain d'au moins 2 classes DPE. Remplace l'ancienne fiche BAR-TH-164 (rénovation globale), abrogée depuis le 1er janvier 2024.",
     badge: "Nouveau",
     badgeClass: "bg-emerald-100 text-forest",
   },
@@ -103,7 +103,6 @@ export default function ParticuliersRenovationGlobalePage() {
             </h2>
             <ul className="mt-4 space-y-2 text-ink-muted">
               <li>• Primes CEE plus élevées qu&apos;en mono-geste</li>
-              <li>• Cumulable avec MaPrimeRénov&apos; Rénovation d&apos;ampleur</li>
               <li>• Gain de plusieurs classes DPE = valorisation du logement</li>
               <li>• Un seul dossier pour plusieurs travaux</li>
             </ul>
@@ -117,7 +116,6 @@ export default function ParticuliersRenovationGlobalePage() {
             <h2 className="text-3xl font-bold text-ink">Objectifs du Décret</h2>
             <ul className="mt-4 space-y-2 text-ink-muted">
               <li>• 120 000 rénovations d&apos;ampleur prévues en 2026</li>
-              <li>• MaPrimeRénov&apos; rouverte le 23 février 2026 avec 3,6 Md€ de budget</li>
             </ul>
           </div>
         </Reveal>

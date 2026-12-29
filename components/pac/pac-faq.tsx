@@ -9,12 +9,12 @@ const faqItems: FaqItem[] = [
   {
     question: "Est-il possible d'avancer les aides ?",
     answer:
-      "Oui. Les aides CEE et MaPrimeRénov' peuvent être déduites directement du devis par notre réseau d'installateurs partenaires, sans avance de frais de votre part sur la part financée.",
+      "Oui. Les aides CEE peuvent être déduites directement du devis par notre réseau d'installateurs partenaires, sans avance de frais de votre part sur la part financée.",
   },
   {
     question: "Les aides sont-elles cumulables en 2026 ?",
     answer:
-      "Les Certificats d'Économies d'Énergie et MaPrimeRénov' restent cumulables en 2026 sous conditions de ressources et de nature des travaux. Nous vérifions votre éligibilité précise lors de l'étude de votre dossier.",
+      "Les Certificats d'Économies d'Énergie restent disponibles en 2026 sous conditions de ressources et de nature des travaux. Nous vérifions votre éligibilité précise lors de l'étude de votre dossier.",
   },
   {
     question: "Ma maison est-elle compatible avec une PAC air/eau ?",

@@ -36,10 +36,8 @@ const operations = [
     pdfUrl:
       "https://www.ecologie.gouv.fr/sites/default/files/documents/BAR-EN-102%20vA65-4%20%C3%A0%20compter%20du%2001-01-2025_0.pdf",
     description:
-      "Isolation thermique des murs par l'intérieur (ITI) ou par l'extérieur (ITE). Représente 14,8% des CEE délivrés. Attention : exclue de MaPrimeRénov' en geste seul depuis 2026, mais toujours éligible aux CEE.",
+      "Isolation thermique des murs par l'intérieur (ITI) ou par l'extérieur (ITE). Représente 14,8% des CEE délivrés. Éligible aux CEE.",
     requirement: "Résistance thermique R ≥ 3,7 m².K/W",
-    badge: "⚠️ Exclu MPR mono-geste en 2026",
-    badgeClass: "bg-peach-soft text-forest-soft",
   },
   {
     title: "Isolation d'un plancher",
