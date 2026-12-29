@@ -219,10 +219,6 @@ export default function ParticuliersPage() {
               a: "Oui s'il a été construit il y a plus de 2 ans et se situe en France métropolitaine.",
             },
             {
-              q: "Les CEE sont-ils cumulables avec MaPrimeRénov' ?",
-              a: "Oui, les deux aides sont cumulables et permettent de réduire fortement le reste à charge.",
-            },
-            {
               q: "Combien de temps prend le versement ?",
               a: "En général 4 à 8 semaines après validation du dossier complet.",
             },
